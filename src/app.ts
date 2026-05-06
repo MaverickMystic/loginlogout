@@ -3,8 +3,15 @@ import mongoose from 'mongoose'
 import router from './routes/authRoutes.ts';
 import cookieParser from 'cookie-parser';
 import dotenv from 'dotenv'
+import cors from 'cors'
 const app=express();
 //update to env
+app.use(
+  cors({
+    origin: "http://localhost:5173",
+    credentials: true,
+  })
+)
 const PORT=3000;
 dotenv.config();
 app.use(cookieParser())
